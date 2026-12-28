@@ -1,0 +1,6 @@
+{
+  "name": "Mutual Funds Dekho",
+  "description": "Understand. Plan. Invest. Grow. Research mutual funds, calculate SIP/SWP/STP returns, plan financial goals, and learn with DEKHO AI — by The Stotram Moneymart (ARN-347083).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
