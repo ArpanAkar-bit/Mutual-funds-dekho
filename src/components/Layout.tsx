@@ -9,6 +9,7 @@ import {
   Calculator,
   Target,
   MessageSquareText,
+  ArrowUp,
 } from 'lucide-react';
 import { BRAND, RESEARCH_FEATURES, CALCULATORS, COMPLIANCE_DOCS } from '../data/siteData';
 import { FloatingWhatsApp } from './FloatingWhatsApp';
@@ -98,6 +99,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <img
               src="/assets/aistudio/logo-header-cyan.png"
               alt="Mutual Funds Dekho"
+              data-mfd-nav-logo="true"
               className="h-9 sm:h-10 md:h-11 w-auto object-contain"
             />
           </Link>
@@ -215,8 +217,23 @@ export function Layout({ children }: { children: ReactNode }) {
       <main className="flex-1 pb-16 lg:pb-0">{children}</main>
 
       {/* Footer — Quiet editorial institutional footer */}
-      <footer className="bg-[#071629] text-slate-200 mt-20">
+      <footer className="bg-[#071629] text-slate-200 mt-16">
         <div className="h-1 w-full bg-[#08B4D2]" aria-hidden="true" />
+        <div className="border-b border-white/10">
+          <div className="max-w-[1280px] mx-auto px-4 md:px-6 py-4 flex items-center justify-between gap-4">
+            <span className="text-xs md:text-sm font-medium text-slate-300">
+              {BRAND.name} · {BRAND.entity} ({BRAND.arn})
+            </span>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-[#08B4D2]/25 border border-white/20 hover:border-[#08B4D2] text-xs font-semibold text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Scroll to top</span>
+              <ArrowUp className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
         <div className="max-w-[1280px] mx-auto px-4 md:px-6 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div className="space-y-3">
             <Link

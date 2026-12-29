@@ -681,3 +681,9 @@ input[type="range"].mfd-slider::-moz-range-thumb {
   background: #B9C8DA;
   border-radius: 9999px;
 }
+
+/* Hide static navbar logo while the intro glide copy lands directly on top */
+body.mfd-splash-active [data-mfd-nav-logo="true"] {
+  opacity: 0;
+}
+

@@ -26,6 +26,8 @@ export const BRAND = {
 
 export const IMAGES = {
   hero: '/src/assets/images/hero_wealth_architecture_1798439274343.jpg',
+  heroBanner: '/src/assets/images/hero_indian_wealth_calm_1798529980726.jpg',
+  loungeBanner: '/src/assets/images/banner_wealth_lounge_editorial_1798529979567.jpg',
   planning: '/src/assets/images/planning_family_future_1798439275403.jpg',
   compounding: '/src/assets/images/insight_sip_compounding_1798439275754.jpg',
   research: '/src/assets/images/insight_market_research_1798439275627.jpg',

@@ -1,4 +1,5 @@
 import express from 'express';
+import http from 'http';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
@@ -945,11 +946,20 @@ STRICT REGULATORY & SAFETY RULES:
     });
   });
 
+  const httpServer = http.createServer(app);
+
   // Vite dev middleware or production static serving
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        host: '0.0.0.0',
+        port: PORT,
+        ws: {
+          server: httpServer,
+        },
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -963,7 +973,7 @@ STRICT REGULATORY & SAFETY RULES:
     }
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`Mutual Funds Dekho server listening on http://localhost:${PORT}`);
   });
 }

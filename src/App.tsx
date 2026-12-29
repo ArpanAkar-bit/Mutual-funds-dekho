@@ -17,11 +17,13 @@ import { BlogPage } from './pages/BlogPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { CompliancePage } from './pages/CompliancePage';
+import { SplashCurtain } from './components/SplashCurtain';
 
 export default function App() {
   return (
     <BrowserRouter>
       <ToastProvider>
+        <SplashCurtain />
         <Layout>
           <Routes>
             <Route path="/" element={<HomePage />} />
