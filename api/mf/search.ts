@@ -5,7 +5,7 @@ import {
   sendJson,
   type NodeReq,
   type NodeRes,
-} from '../_utils/http.ts';
+} from '../_utils/http.js';
 
 export default async function handler(req: NodeReq, res: NodeRes): Promise<void> {
   if (req.method !== 'GET') {

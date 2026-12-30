@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { methodNotAllowed, readJsonBody, sendJson, type NodeReq, type NodeRes } from './_utils/http.ts';
+import { methodNotAllowed, readJsonBody, sendJson, type NodeReq, type NodeRes } from './_utils/http.js';
 
 const inquirySchema = z.object({
   type: z.enum(['Appointment', 'Callback', 'Contact', 'Service Inquiry']),

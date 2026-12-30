@@ -1,6 +1,6 @@
 import { GoogleGenAI } from '@google/genai';
 import { z } from 'zod';
-import { methodNotAllowed, readJsonBody, sendJson, type NodeReq, type NodeRes } from './_utils/http.ts';
+import { methodNotAllowed, readJsonBody, sendJson, type NodeReq, type NodeRes } from './_utils/http.js';
 
 function getGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY;

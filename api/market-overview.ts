@@ -1,4 +1,4 @@
-import { fetchJsonWithTimeout, methodNotAllowed, sendJson, type NodeReq, type NodeRes } from './_utils/http.ts';
+import { fetchJsonWithTimeout, methodNotAllowed, sendJson, type NodeReq, type NodeRes } from './_utils/http.js';
 
 interface MarketReference {
   name: string;

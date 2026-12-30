@@ -3,7 +3,7 @@ import {
   calculateRiskMetrics,
   calculateXIRR,
   type CashFlow,
-} from '../../../src/utils/financialMath.ts';
+} from '../../../src/utils/financialMath.js';
 import {
   fetchJsonWithTimeout,
   getQueryParam,
@@ -11,7 +11,7 @@ import {
   sendJson,
   type NodeReq,
   type NodeRes,
-} from '../../_utils/http.ts';
+} from '../../_utils/http.js';
 
 interface CachedScheme {
   fetchedAt: number;
