@@ -54,7 +54,7 @@ export const SERVICES: ServiceItem[] = [
     title: 'Mutual Funds',
     shortDesc: 'Equity, debt, hybrid, ELSS, and index schemes mapped to your risk profile.',
     description:
-      'Access curated direct-fit regular-plan mutual fund schemes across leading Indian AMCs through NSE NMF II, BSE STAR MF, and MFU with disciplined portfolio review and rebalancing.',
+      'Access curated regular-plan mutual fund schemes across leading Indian AMCs through NSE NMF II, BSE STAR MF, and MFU with disciplined portfolio review and rebalancing.',
     whoItSuits: 'First-time and experienced investors building diversified long-term wealth.',
     keyHighlights: ['Equity, Debt, Hybrid, ELSS & Index options', 'Risk-profile aligned scheme screening', 'Ongoing portfolio tracking & review'],
     category: 'Core Mutual Funds',
@@ -257,13 +257,13 @@ export interface CuratedSchemeMeta {
 }
 
 /**
- * Real AMFI scheme codes (public registry identifiers) for Direct/Regular lookup via api.mfapi.in.
+ * Real AMFI scheme codes (public registry identifiers) for Regular Plan lookup via api.mfapi.in.
  * Zero hardcoded NAVs or return figures — all performance figures are computed live from AMFI NAV history.
  */
 export const CURATED_SCHEMES: CuratedSchemeMeta[] = [
   {
-    schemeCode: 119551,
-    name: 'Aditya Birla Sun Life Frontline Equity Fund - Growth',
+    schemeCode: 103174,
+    name: 'Aditya Birla Sun Life Large Cap Fund - Regular Plan - Growth',
     amc: 'Aditya Birla Sun Life Mutual Fund',
     category: 'Large Cap',
     investmentType: 'Equity',
@@ -271,8 +271,8 @@ export const CURATED_SCHEMES: CuratedSchemeMeta[] = [
     benchmark: 'NIFTY 100 TRI',
   },
   {
-    schemeCode: 122639,
-    name: 'Parag Parikh Flexi Cap Fund - Direct Plan - Growth',
+    schemeCode: 122640,
+    name: 'Parag Parikh Flexi Cap Fund - Regular Plan - Growth',
     amc: 'PPFAS Mutual Fund',
     category: 'Flexi Cap',
     investmentType: 'Equity',
@@ -280,8 +280,8 @@ export const CURATED_SCHEMES: CuratedSchemeMeta[] = [
     benchmark: 'NIFTY 500 TRI',
   },
   {
-    schemeCode: 120503,
-    name: 'Axis ELSS Tax Saver Fund - Direct Plan - Growth',
+    schemeCode: 112323,
+    name: 'Axis ELSS- Tax Saver Fund - Regular Plan - Growth Option',
     amc: 'Axis Mutual Fund',
     category: 'ELSS',
     investmentType: 'Equity',
@@ -289,8 +289,8 @@ export const CURATED_SCHEMES: CuratedSchemeMeta[] = [
     benchmark: 'NIFTY 500 TRI',
   },
   {
-    schemeCode: 118989,
-    name: 'HDFC Mid-Cap Opportunities Fund - Direct Plan - Growth',
+    schemeCode: 105758,
+    name: 'HDFC Mid Cap Fund - Regular Plan - Growth Option',
     amc: 'HDFC Mutual Fund',
     category: 'Mid Cap',
     investmentType: 'Equity',
@@ -298,8 +298,8 @@ export const CURATED_SCHEMES: CuratedSchemeMeta[] = [
     benchmark: 'NIFTY Midcap 150 TRI',
   },
   {
-    schemeCode: 120716,
-    name: 'UTI Nifty 50 Index Fund - Direct Plan - Growth',
+    schemeCode: 100822,
+    name: 'UTI Nifty 50 Index Fund - Regular Plan - Growth',
     amc: 'UTI Mutual Fund',
     category: 'Index',
     investmentType: 'Equity',
@@ -307,8 +307,8 @@ export const CURATED_SCHEMES: CuratedSchemeMeta[] = [
     benchmark: 'NIFTY 50 TRI',
   },
   {
-    schemeCode: 125497,
-    name: 'SBI Small Cap Fund - Direct Plan - Growth',
+    schemeCode: 125494,
+    name: 'SBI Small Cap Fund - Regular Plan - Growth',
     amc: 'SBI Mutual Fund',
     category: 'Small Cap',
     investmentType: 'Equity',
@@ -316,8 +316,8 @@ export const CURATED_SCHEMES: CuratedSchemeMeta[] = [
     benchmark: 'BSE 250 SmallCap TRI',
   },
   {
-    schemeCode: 119062,
-    name: 'HDFC Balanced Advantage Fund - Direct Plan - Growth',
+    schemeCode: 100119,
+    name: 'HDFC Balanced Advantage Fund - Regular Plan - Growth Option',
     amc: 'HDFC Mutual Fund',
     category: 'Hybrid',
     investmentType: 'Hybrid',
@@ -325,8 +325,8 @@ export const CURATED_SCHEMES: CuratedSchemeMeta[] = [
     benchmark: 'NIFTY 50 Hybrid Composite Debt 50:50',
   },
   {
-    schemeCode: 120586,
-    name: 'ICICI Prudential Bluechip Fund - Direct Plan - Growth',
+    schemeCode: 108466,
+    name: 'ICICI Prudential Large Cap Fund (erstwhile Bluechip Fund) - Regular Plan - Growth',
     amc: 'ICICI Prudential Mutual Fund',
     category: 'Large Cap',
     investmentType: 'Equity',
@@ -334,8 +334,8 @@ export const CURATED_SCHEMES: CuratedSchemeMeta[] = [
     benchmark: 'NIFTY 100 TRI',
   },
   {
-    schemeCode: 119598,
-    name: 'SBI Liquid Fund - Direct Plan - Growth',
+    schemeCode: 105280,
+    name: 'SBI Liquid Fund - Regular Plan - Growth',
     amc: 'SBI Mutual Fund',
     category: 'Debt / Liquid',
     investmentType: 'Debt',
@@ -343,8 +343,8 @@ export const CURATED_SCHEMES: CuratedSchemeMeta[] = [
     benchmark: 'NIFTY Liquid Index B-I',
   },
   {
-    schemeCode: 118778,
-    name: 'Nippon India Small Cap Fund - Direct Plan - Growth',
+    schemeCode: 113177,
+    name: 'Nippon India Small Cap Fund - Regular Plan - Growth Option',
     amc: 'Nippon India Mutual Fund',
     category: 'Small Cap',
     investmentType: 'Equity',

@@ -24,8 +24,14 @@ export default async function handler(req: NodeReq, res: NodeRes): Promise<void>
       `https://api.mfapi.in/mf/search?q=${encodeURIComponent(q)}`,
       6500
     );
-    const list = Array.isArray(data) ? data.slice(0, 25) : [];
-    sendJson(res, 200, { available: true, results: list });
+    const rawList = Array.isArray(data)
+      ? (data as Array<{ schemeCode?: number; schemeName?: string }>)
+      : [];
+    const wantsDirect = /\bdirect\b/i.test(q);
+    const filtered = wantsDirect
+      ? rawList
+      : rawList.filter((item) => !/\bdirect\b/i.test(String(item.schemeName || '')));
+    sendJson(res, 200, { available: true, results: filtered.slice(0, 25) });
   } catch (err) {
     sendJson(res, 503, {
       available: false,

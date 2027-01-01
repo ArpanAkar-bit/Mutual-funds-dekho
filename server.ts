@@ -216,7 +216,9 @@ async function startServer() {
   let marketCache: { fetchedAt: number; payload: MarketOverviewPayload } | null = null;
   let marketInflight: Promise<MarketOverviewPayload> | null = null;
   let trueDataTokenCache: { token: string; expiresAt: number } | null = null;
+  let trueDataAuthFailure: { until: number; reason: string } | null = null;
   const TRUEDATA_CACHE_TTL_MS = 5 * 60 * 1000;
+  const TRUEDATA_AUTH_RETRY_MS = 10 * 60 * 1000;
   const MARKET_CACHE_TTL_MS = 60 * 60 * 1000;
 
   const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -254,12 +256,27 @@ async function startServer() {
         signal: controller.signal,
       });
       if (!res.ok) {
-        throw new Error(`TrueData auth HTTP ${res.status}`);
+        let detail = `TrueData auth HTTP ${res.status}`;
+        try {
+          const errBody = (await res.json()) as { error?: string; error_description?: string };
+          if (errBody.error_description) {
+            detail = `TrueData auth HTTP ${res.status}: ${errBody.error_description}`;
+          } else if (errBody.error) {
+            detail = `TrueData auth HTTP ${res.status}: ${errBody.error}`;
+          }
+        } catch {
+          // Ignore non-JSON error body
+        }
+        if (res.status === 400 || res.status === 401 || res.status === 403) {
+          trueDataAuthFailure = { until: Date.now() + TRUEDATA_AUTH_RETRY_MS, reason: detail };
+        }
+        throw new Error(detail);
       }
       const data = (await res.json()) as { access_token?: string; expires_in?: number };
       if (!data.access_token) {
         throw new Error('TrueData auth returned no access_token');
       }
+      trueDataAuthFailure = null;
       const ttlMs = Math.max(60_000, ((data.expires_in ?? 3600) - 60) * 1000);
       trueDataTokenCache = { token: data.access_token, expiresAt: Date.now() + ttlMs };
       return data.access_token;
@@ -535,17 +552,20 @@ async function startServer() {
       tdUser !== 'MY_TRUEDATA_USER' &&
       tdPass !== 'MY_TRUEDATA_PASSWORD'
     ) {
-      try {
-        const tdPayload = await loadTrueDataMarketOverview(tdUser, tdPass);
-        if (tdPayload) return tdPayload;
-      } catch (err) {
-        console.error('TrueData market overview error:', err instanceof Error ? err.message : err);
-        if (marketCache && marketCache.payload.provider === 'truedata') {
-          return {
-            ...marketCache.payload,
-            message:
-              'Showing last cached TrueData market snapshot while reconnecting to TrueData.',
-          };
+      if (!trueDataAuthFailure || Date.now() >= trueDataAuthFailure.until) {
+        try {
+          const tdPayload = await loadTrueDataMarketOverview(tdUser, tdPass);
+          if (tdPayload) return tdPayload;
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : String(err);
+          console.warn('TrueData market overview unavailable, using fallback:', msg);
+          if (marketCache && marketCache.payload.provider === 'truedata') {
+            return {
+              ...marketCache.payload,
+              message:
+                'Showing last cached TrueData market snapshot while reconnecting to TrueData.',
+            };
+          }
         }
       }
     }
@@ -638,7 +658,9 @@ async function startServer() {
           : 'delayed_or_unconfigured',
       message:
         successCount > 0
-          ? `Showing Alpha Vantage INR proxy fallback until TRUEDATA_USER & TRUEDATA_PASSWORD are added in Settings > Secrets. Nifty 50 (INDY), Sensex (INDA), and Gold (GLD) reflect ETF proxy unit prices rather than raw exchange index points or 10g domestic bullion rates.${fxNote} Official Indian portals remain linked below.`
+          ? trueDataAuthFailure && Date.now() < trueDataAuthFailure.until
+            ? `Showing Alpha Vantage INR proxy fallback because TrueData authentication failed (check TRUEDATA_USER, TRUEDATA_PASSWORD, and active subscription in Settings > Secrets). Nifty 50 (INDY), Sensex (INDA), and Gold (GLD) reflect ETF proxy unit prices rather than raw exchange index points or 10g domestic bullion rates.${fxNote} Official Indian portals remain linked below.`
+            : `Showing Alpha Vantage INR proxy fallback until TRUEDATA_USER & TRUEDATA_PASSWORD are added in Settings > Secrets. Nifty 50 (INDY), Sensex (INDA), and Gold (GLD) reflect ETF proxy unit prices rather than raw exchange index points or 10g domestic bullion rates.${fxNote} Official Indian portals remain linked below.`
           : hitRateLimit
           ? 'Alpha Vantage rate limit reached for this key (free tier allows 25 requests/day). Official NSE, BSE, and IBJA portals remain linked below.'
           : 'Market quotes unavailable right now. Add TRUEDATA_USER and TRUEDATA_PASSWORD in Settings > Secrets or check the official portals below.',
@@ -685,8 +707,14 @@ async function startServer() {
         `https://api.mfapi.in/mf/search?q=${encodeURIComponent(q)}`,
         6500
       );
-      const list = Array.isArray(data) ? data.slice(0, 25) : [];
-      res.json({ available: true, results: list });
+      const rawList = Array.isArray(data)
+        ? (data as Array<{ schemeCode?: number; schemeName?: string }>)
+        : [];
+      const wantsDirect = /\bdirect\b/i.test(q);
+      const filtered = wantsDirect
+        ? rawList
+        : rawList.filter((item) => !/\bdirect\b/i.test(String(item.schemeName || '')));
+      res.json({ available: true, results: filtered.slice(0, 25) });
     } catch (err) {
       res.status(503).json({
         available: false,
